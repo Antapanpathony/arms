@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARMSCORP — Military Industrial Complex</title>
+  <script type="module" crossorigin src="/assets/index-CeZ4pFQz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B4YPvc9K.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="ui-layer">
+    <div id="crosshair"><div class="ch-dot"></div></div>
+    <div id="interact-prompt"></div>
+
+    <div id="corner-hud">
+      <div class="hud-row"><span class="hl">NET WORTH</span><span id="h-money">$500,000</span></div>
+      <div class="hud-row"><span class="hl">PUBLIC REP</span><span id="h-pub" class="rep-pub">50</span></div>
+      <div class="hud-row"><span class="hl">COVERT REP</span><span id="h-cov" class="rep-cov">50</span></div>
+      <div class="hud-row"><span class="hl">DAY</span><span id="h-day">1</span></div>
+      <div class="hud-row"><span class="hl">SANCTIONS</span><span id="h-sanc">0 / 5</span></div>
+    </div>
+
+    <div id="news-bar">
+      <span class="news-tag">&#9632; LIVE</span>
+      <div id="news-ticker-wrap"><span id="news-ticker">ARMSCORP FOUNDED — GLOBAL ARMS MARKET OPEN FOR BUSINESS — THREE CLIENTS AWAIT YOUR PROPOSAL — WORLD TENSIONS RISING</span></div>
+    </div>
+  </div>
+
+  <!-- Full-screen terminal overlay -->
+  <div id="terminal-overlay" class="hidden">
+    <div id="terminal-frame">
+      <div id="terminal-header">
+        <span id="terminal-title">&#9632; TERMINAL</span>
+        <button id="terminal-close">[ DISCONNECT ]</button>
+      </div>
+      <div id="terminal-body"></div>
+    </div>
+  </div>
+
+  <!-- Start menu -->
+  <div id="menu-overlay">
+    <div id="menu-inner">
+      <div class="m-corp">ARMSCORP</div>
+      <div class="m-tag">MILITARY INDUSTRIAL COMPLEX SIMULATOR</div>
+      <div class="m-brief">
+        Year 1 &nbsp;&bull;&nbsp; Starting Capital: $500,000 &nbsp;&bull;&nbsp; Three Neutral Clients<br><br>
+        <span class="win-txt">WIN</span> — Reach $10M net worth and trigger a world war you funded from both sides<br>
+        <span class="lose-txt">LOSE</span> — Go bankrupt or earn 5+ nation sanctions
+      </div>
+      <button id="btn-start" class="mbtn">ENTER FACILITY</button>
+      <div class="m-controls">WASD MOVE &nbsp;|&nbsp; MOUSE LOOK &nbsp;|&nbsp; E INTERACT &nbsp;|&nbsp; ESC PAUSE</div>
+    </div>
+  </div>
+
+  <!-- Pause menu -->
+  <div id="pause-overlay" class="hidden">
+    <div id="menu-inner">
+      <div class="m-corp" style="font-size:3vw;letter-spacing:6px">PAUSED</div>
+      <button id="btn-resume" class="mbtn">RESUME</button>
+    </div>
+  </div>
+
+  <!-- End screen -->
+  <div id="endgame-overlay" class="hidden">
+    <div id="menu-inner">
+      <div id="end-headline" class="m-corp" style="font-size:3.5vw"></div>
+      <div id="end-sub" class="m-tag" style="margin-bottom:40px"></div>
+      <button id="btn-restart" class="mbtn">RESTART</button>
+    </div>
+  </div>
+
+</body>
+</html>
