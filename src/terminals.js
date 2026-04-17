@@ -56,6 +56,8 @@ function renderTerminal(id) {
   if (id === 'r_experimental')    return renderResearch('experimental');
   if (id === 'rd_status')         return renderRDStatus();
   if (id === 'holo_map')          return renderWarMap();
+  if (id === 'territory_map')     return renderTerritoryMap();
+  if (id === 'war_conflicts')     return renderWarConflicts();
   if (id === 'proxy_terminal')    return renderProxyTerminal();
   if (id.startsWith('war_intel')) return renderWarIntel(id);
   if (id === 'world_events')      return renderWorldEvents();
@@ -578,6 +580,64 @@ function renderWarMap() {
           ${n.embargo?'<span class="embargo-badge">EMB</span>':''}
         </div>
       `).join('')}
+    </div>
+  `;
+}
+
+// ── WAR ROOM: Territory Map (fullscreen intel view) ───────────────────────────
+function renderTerritoryMap() {
+  bodyEl.innerHTML = `
+    <div class="t-section">
+      <div class="t-section-title">LIVE TERRITORY MAP — DAY ${economy.day}</div>
+      ${CONFLICTS.map(c => {
+        const atk = getNation(c.attackerId), def = getNation(c.defenderId);
+        return `<div class="t-row">
+          <span class="t-key" style="color:${atk?.color||'#fff'}">${atk?.name||'?'}</span>
+          <div class="progress-bar" style="width:200px">
+            <div class="progress-fill red" style="width:${c.progress}%;background:${atk?.color||'#f00'}"></div>
+          </div>
+          <span class="t-key" style="color:${def?.color||'#fff'}">vs ${def?.name||'?'}</span>
+          <span class="t-val">${c.escalated?'⚔ HOT WAR':'● ACTIVE'}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="t-section">
+      <div class="t-section-title">NATION STRENGTH RANKINGS</div>
+      ${[...NATIONS].sort((a,b)=>b.armyStr-a.armyStr).map((n,i) => `
+        <div class="t-row">
+          <span class="t-val" style="width:20px;color:rgba(255,255,255,0.4)">#${i+1}</span>
+          <span><span class="nation-flag" style="background:${n.color}"></span>${n.name}</span>
+          <div class="progress-bar" style="width:140px"><div class="progress-fill red" style="width:${n.armyStr}%;background:${n.color}"></div></div>
+          <span class="t-val">${n.armyStr} STR</span>
+          <span class="t-val" style="font-size:11px;color:rgba(255,255,255,0.5)">${n.ideology}</span>
+          ${n.sanctioned?'<span class="embargo-badge">SAN</span>':''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ── WAR ROOM: Active Conflicts Screen ─────────────────────────────────────────
+function renderWarConflicts() {
+  bodyEl.innerHTML = `
+    <div class="t-section">
+      <div class="t-section-title">ACTIVE CONFLICT ZONES — DAY ${economy.day}</div>
+      ${CONFLICTS.map(c => {
+        const atk = getNation(c.attackerId), def = getNation(c.defenderId);
+        const atkSupplied = activeContracts.some(ct => ct.nationId === c.attackerId && ct.proxyWarId === c.id);
+        const defSupplied = activeContracts.some(ct => ct.nationId === c.defenderId && ct.proxyWarId === c.id);
+        return `<div class="tcard" style="margin-bottom:12px">
+          <div class="t-section-title">${c.name.toUpperCase()}${c.escalated?' <span style="color:var(--red)">■ ESCALATED</span>':''}</div>
+          <div class="t-row"><span class="t-key">ATTACKER</span><span class="t-val" style="color:${atk?.color}">${atk?.name}</span><span class="t-key">ARMY</span><span class="t-val">${atk?.armyStr}</span></div>
+          <div class="t-row"><span class="t-key">DEFENDER</span><span class="t-val" style="color:${def?.color}">${def?.name}</span><span class="t-key">ARMY</span><span class="t-val">${def?.armyStr}</span></div>
+          <div class="t-row"><span class="t-key">FRONT LINE</span>
+            <div class="progress-bar" style="width:200px"><div class="progress-fill red" style="width:${c.progress}%"></div></div>
+            <span class="t-val">${Math.round(c.progress)}%</span></div>
+          <div class="t-row"><span class="t-key">ARMSCORP ATK SUPPLY</span><span class="t-val ${atkSupplied?'warn':'dim'}">${atkSupplied?'ACTIVE':'NONE'}</span></div>
+          <div class="t-row"><span class="t-key">ARMSCORP DEF SUPPLY</span><span class="t-val ${defSupplied?'warn':'dim'}">${defSupplied?'ACTIVE':'NONE'}</span></div>
+          <div class="t-row"><span class="t-key">DURATION</span><span class="t-val">${c.days} DAYS</span></div>
+        </div>`;
+      }).join('')}
     </div>
   `;
 }
